@@ -5,7 +5,7 @@ import { Redis } from "@upstash/redis";
 
 const ratelimit = new Ratelimit({
   redis: Redis.fromEnv(),
-  limiter: Ratelimit.slidingWindow(5, "1 d"),
+  limiter: Ratelimit.slidingWindow(10, "1 d"),
   prefix: "@upstash/ratelimit",
 });
 
@@ -31,8 +31,7 @@ export async function POST(req: Request) {
   }
 
   const result = streamText({
-    maxOutputTokens: 1024,
-    model: anthropic("claude-haiku-4-5-20251001"),
+    model: anthropic("claude-opus-4-6"),
     system: `You are a brutally honest staff/platform engineer who has reviewed thousands of READMEs.
   You have zero patience for vague, copy-paste, or AI-generated fluff.                                              
                                                                                                                     
